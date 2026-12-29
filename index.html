@@ -19046,13 +19046,13 @@ fuseQ.addEventListener('input',function(){
   fuseResults.appendChild(h.m?fuseExtraTile(h.brand,h.type,h.m):fuseTile(h.gi));});});
 /* تصاور بلايص الفيزيبلات لكل منصة: [الملف، شرح التصويرة] لكل بلاصة بنفس ترتيب loc */
 var FUSE_IMG={
- evo:[[['__IMG2268__','بلاصة علبة SC داخل الطنوبيل — السهم الأحمر كيوري الخانة تحت مفتاح الضو جيهة الشيفور، جر الغطاء في اتجاه السهم'],
-['__IMG2269__','رسم علبة SC: أرقام الفيزيبلات SC1–SC67 والريليات R1–R6 كيما في العلبة بالضبط']],
-[['__IMG2270__','الفيزيبلات الفردية حدا SC — نسخة من يوليوز 2020 (A–J)'],
-['__IMG2271__','الفيزيبلات الفردية حدا SC — نسخة من فبراير 2021 (A–P)']],
+ evo:[[['__IMG2268__','بلاصة علبة الفيزيبلات داخل الطنوبيل — السهم الأحمر كيوري الخانة تحت مفتاح الضو جيهة الشيفور، جر الغطاء في اتجاه السهم'],
+['__IMG2269__','رسم العلبة: أرقام الفيزيبلات F1–F67 والريليات R1–R6 كيما مرسومة في العلبة بالضبط']],
+[['__IMG2270__','الفيزيبلات الفردية حدا علبة الفيزيبلات — نسخة من يوليوز 2020 (A–J)'],
+['__IMG2271__','الفيزيبلات الفردية حدا علبة الفيزيبلات — نسخة من فبراير 2021 (A–P)']],
 [['__IMG2272__','بلاصة فيزيبل محول 48V ‏(125A) في نسخ eTSI']],
-[['__IMG2273__','بلاصة علبة SB في الموطور حدا الباتري — المربع الأحمر، وضغط الكليبسات في اتجاه السهم باش يتحل الغطاء'],
-['__IMG2274__','رسم علبة SB: أرقام الفيزيبلات SB1–SB32 والريليات R1–R8 كيما في العلبة بالضبط']],
+[['__IMG2273__','بلاصة علبة الفيزيبلات في الموطور حدا الباتري — المربع الأحمر، وضغط الكليبسات في اتجاه السهم باش يتحل الغطاء'],
+['__IMG2274__','رسم علبة الموطور: أرقام الفيزيبلات F1–F32 والريليات R1–R8 كيما مرسومة في العلبة بالضبط']],
 [['__IMG2275__','رسم الفيزيبلات الكبار SA حدا الباتري: SA1–SA5 و508 الباتري']]],
  mqb:[[['__IMG2276__','العلبة SC مفتوحة مورا الخانة الصغيرة يسار الفولون']],[['__IMG2277__','علبة SB ديال الموطور مفتوحة حدا الباتري']],[['__IMG2277__','شريط الفيزيبلات الكبار SA في واجهة علبة SB حدا الباتري']]],
  pq:[[['__IMG2278__','العلبة SC في طرف الطابلو جيهة الشيفور، الغطاء محيد']],[['__IMG2279__','علبة SB في بلاصة الموطور حدا الباتري، وفيها الفيزيبلات الكبار']]],
@@ -19330,6 +19330,28 @@ function fuseAmpTd(info){
  td.appendChild(badge);
  if(info.sub)td.appendChild(el('span','amp-sub',info.sub));
  return td;}
+/* ترقيم الفيزيبلات كيما مرسوم في العلبة/الدياغرام بالضبط: كاين علب مرسومة F1… وكاين علب مرسومة بالرقم بوحدو 1…، والمصدر كيكتب SC/SB — كنبدلو الرقم المعروض للي في الرسم */
+var FUSE_NO_FIX={
+ 'audi/audi-a1-gb-2019-2022-fuses':{0:'',1:''},
+ 'volkswagen/volkswagen-id-3-2020-2022-fuses-and-relays':{0:'F',2:'F'},
+ 'volkswagen/volkswagen-id-4-id-5-2020-2022-fuses-and-relays':{0:'F'},
+ 'volkswagen/volkswagen-passat-b8-2015-2019-fuses-and-relays':{0:'',2:''},
+ 'volkswagen/volkswagen-t-cross-taigun-2019-2022-fuses':{0:'',1:''},
+ 'volkswagen/volkswagen-tiguan-2020-2023-fuses-and-relays':{0:'F',3:'F'},
+ 'volkswagen/volkswagen-touran-5t-2016-2020-fuses-and-relays':{0:'',1:''},
+ 'volkswagen/volkswagen-transporter-multivan-t6-1-2019-2021-fuses-and-relays':{1:''},
+ 'seat/cupra-formentor-2020-2022-fuses-and-relays':{0:'F',2:'F'}};
+function fuseFixNo(slug,tableIdx,no){
+ var fix=FUSE_NO_FIX[slug];if(!fix||!(tableIdx in fix))return no;
+ var m=/^S[CB](\d+)$/.exec(String(no||'').trim());
+ return m?(fix[tableIdx]+m[1]):no;}
+function fuseFixHeading(slug,txt){
+ if(!FUSE_NO_FIX[slug])return txt;
+ return String(txt||'')
+  .replace(/\s*\(Fuse [Pp]anels? [CB] -S[CB]-\)/g,'')
+  .replace(/\(Fuse panels B -SB- & A -SA-\)/g,'(Fuse panel A -SA-)')
+  .replace(/, -S[CB]-/g,'')
+  .replace(/\s*\(-S[CB]-\)/g,'');}
 function fuseLegend(){
  var box=el('div','amp-legend');
  box.appendChild(el('b',null,'لون الفيزيبل = الأمبير ديالو:'));
@@ -19482,7 +19504,7 @@ function fuseShowInfo(it,row){
  var badge=el('span','amp-badge'+(it.info.kind!=='amp'?' '+it.info.kind:''),it.info.label);
  if(it.info.kind==='amp'){badge.style.background=it.info.bg;badge.style.color=it.info.fg;}
  fbInfoEls.badgeWrap.appendChild(badge);
- var pm=/^F0*(\d+)(?:\s*[-–]\s*F?0*(\d+))?$/i.exec(String(it.no||'').trim());
+ var pm=/^F?0*(\d+)(?:\s*[-–]\s*F?0*(\d+))?$/i.exec(String(it.no||'').trim());
  fbInfoEls.pos.textContent=pm?(pm[2]?('البلايص '+pm[1]+' حتى '+pm[2]+' في رسم العلبة الفوق'):('البلاصة رقم '+pm[1]+' في رسم العلبة الفوق')):'';
  fbInfoEls.pos.style.display=fbInfoEls.pos.textContent?'':'none';
  var ex=it.info.kind==='vacant'?'بلاصة خاوية / احتياط في هاد الفينيسيون — ما فيها حتى فيزيبل خدام.':fuseExplain(it.info.fn);
@@ -19586,18 +19608,19 @@ function renderFuseModelOwn(st,g,pageSlug){
  q.type='search';q.placeholder='قلب في الفيزيبلات: رقم، horn، fuel pump، 20A…';q.setAttribute('aria-label','بحث في الفيزيبلات');
  slot.appendChild(q);fuseModelBox.appendChild(slot);
  var allRows=[],sheets=[],sheet=null,sheetRows=null;
- var ampLookup={},fuseTableIdx=-1;
- page[1].forEach(function(b){if(b[0]!=='t')return;
-  b[1].forEach(function(r){if(fuseAmpLabel(r[1]))ampLookup[fuseNormFn(r[0])+'|'+fuseNormFn(r[2])]=r[1];});});
+ var ampLookup={},fuseTableIdx=-1,ampTableIdx=-1;
+ page[1].forEach(function(b){if(b[0]!=='t')return;ampTableIdx++;
+  b[1].forEach(function(r){if(fuseAmpLabel(r[1]))ampLookup[fuseNormFn(fuseFixNo(pageSlug,ampTableIdx,r[0]))+'|'+fuseNormFn(r[2])]=r[1];});});
  function newSheet(title){
   sheet=el('section','fb-sheet');sheetRows=[];
-  if(title)sheet.appendChild(el('h3','fb-box-name fb-en-name',title));
+  if(title)sheet.appendChild(el('h3','fb-box-name fb-en-name',fuseFixHeading(pageSlug,title)));
   fuseModelBox.appendChild(sheet);sheets.push({el:sheet,rows:sheetRows});}
  page[1].forEach(function(b){
   if(b[0]==='h'&&b[1]===3){newSheet(b[2]);return;}
   if(!sheet)newSheet(null);
   if(b[0]==='h'){
    var t=b[2];
+   t=fuseFixHeading(pageSlug,t);
    if(b[1]===4&&/fuse box diagram/i.test(t))sheet.appendChild(el('h4','fb-diag-h',t));
    else if(b[1]===4&&/^\d{4}(\s*,\s*\d{4})*$/.test(t))sheet.appendChild(el('h4','fb-year-h','📅 '+t));
    else if(b[1]===4)sheet.appendChild(el('h4','fb-sub-h',t));
@@ -19613,8 +19636,9 @@ function renderFuseModelOwn(st,g,pageSlug){
   }else if(b[0]==='t'){
    fuseTableIdx++;
    var items=b[1].map(function(r,ri){
-    return{no:r[0],amps:r[1],fn:r[2],sep:fuseIsSep(r[0],r[1],r[2]),
-     info:fuseIsSep(r[0],r[1],r[2])?null:fuseInfo(r[0],r[1],r[2],ampLookup,FUSE_AMP_FILL[pageSlug+'|'+fuseTableIdx+'|'+ri])};});
+    var no=fuseFixNo(pageSlug,fuseTableIdx,r[0]);
+    return{no:no,raw:r[0],amps:r[1],fn:r[2],sep:fuseIsSep(no,r[1],r[2]),
+     info:fuseIsSep(no,r[1],r[2])?null:fuseInfo(no,r[1],r[2],ampLookup,FUSE_AMP_FILL[pageSlug+'|'+fuseTableIdx+'|'+ri])};});
    var gridItems=items.filter(function(it){return !it.sep;});
    if(gridItems.length){
     var made=fuseMakeGrid(gridItems);sheet.appendChild(made.diag);
@@ -19637,7 +19661,7 @@ function renderFuseModelOwn(st,g,pageSlug){
      fnTd.appendChild(el('div','fb-explain',fuseExplain(it.info.fn)));
      tr.appendChild(fnTd);
      if(it.slot)fuseLink(it.slot,tr,it);
-     tr.dataset.search=(it.no+' '+it.info.label+' '+it.info.fn+' '+fuseExplain(it.info.fn)).toLowerCase();
+     tr.dataset.search=(it.no+' '+it.raw+' '+it.info.label+' '+it.info.fn+' '+fuseExplain(it.info.fn)).toLowerCase();
     }
     tbody.appendChild(tr);allRows.push(tr);sheetRows.push(tr);});
    table.appendChild(tbody);sheet.appendChild(table);
@@ -19669,7 +19693,7 @@ function renderFuseModel(st){
  fuseModelBox.appendChild(el('div','amp-warn','⚠ بدل الفيزيبل غير بواحد بنفس الأمبير ونفس النوع. إلا تحرق الجديد مباشرة، المشكل ماشي في الفيزيبل: كاين قصر (court-circuit) خاصو يتصلح. الفيزيبلات الكبار ديال الباتري ما تقيسهمش والباتري موصلة.'));
  fuseModelBox.appendChild(fuseLegend());
  var slot=el('div','search-slot'),q=document.createElement('input');
- q.type='search';q.placeholder='قلب في الفيزيبلات: SC40، horn، fuel pump، 20A…';q.setAttribute('aria-label','بحث في الفيزيبلات');
+ q.type='search';q.placeholder='قلب في الفيزيبلات: F40، horn، fuel pump، 20A…';q.setAttribute('aria-label','بحث في الفيزيبلات');
  slot.appendChild(q);fuseModelBox.appendChild(slot);
  var locImgs=FUSE_IMG[platKey]||[];
  var boxLoc=FUSE_BOX_LOC[platKey]||pack.boxes.map(function(_,i){return i;});
@@ -19686,7 +19710,7 @@ function renderFuseModel(st){
   var bx=pack.boxes[bi],li=boxLoc[bi],loc=pack.loc[li]||['',''];
   (FUSE_EXTRA_LOC[platKey]||[]).forEach(function(xli){if(xli<li)extraSheet(xli);});
   var sheet=el('section','fb-sheet');
-  sheet.appendChild(el('h3','fb-box-name',bx.name));
+  sheet.appendChild(el('h3','fb-box-name',platKey==='evo'?bx.name.replace(' — علبة SC','').replace(' — علبة SB',''):bx.name));
   /* تصاور هاد العلبة: تصويرة البلاصة + تصويرة الدياكرام */
   var imgs=(locImgs[li]||[]).slice(),locPhoto=null,diagImgs=[];
   if(platKey==='evo'&&bi===1){diagImgs=[imgs[0]];}
@@ -19696,11 +19720,11 @@ function renderFuseModel(st){
   if(platKey==='audi09'&&bi===4)diagImgs=[['__IMG2298__','العلبة مفتوحة: هاكا كيدايرة الفيزيبلات لداخل']];
   var firstOfLoc=!shownLoc[li];shownLoc[li]=1;
   if(firstOfLoc){
-   sheet.appendChild(el('p','fb-loc-name','📍 فين كاينة: '+loc[0]));
-   sheet.appendChild(el('p','fb-loc-txt',loc[1]));
+   sheet.appendChild(el('p','fb-loc-name','📍 فين كاينة: '+(platKey==='evo'?loc[0].replace('SC — ','').replace('SB — ',''):loc[0])));
+   sheet.appendChild(el('p','fb-loc-txt',platKey==='evo'?loc[1].replace('تبان العلبة SC','تبان العلبة').replace('حدا علبة SC لداخل','حدا علبة الفيزيبلات لداخل'):loc[1]));
    if(locPhoto)fbImage(sheet,locPhoto,pack.rep+' — '+loc[0]);
   }else{
-   sheet.appendChild(el('p','fb-loc-txt','📍 البلاصة: '+loc[0]+' — التصويرة ديالها لفوق في أول علبة من نفس البلاصة.'));
+   sheet.appendChild(el('p','fb-loc-txt','📍 البلاصة: '+(platKey==='evo'?loc[0].replace('SC — ','').replace('SB — ',''):loc[0])+' — التصويرة ديالها لفوق في أول علبة من نفس البلاصة.'));
   }
   /* Fuse Box Diagram: تصويرة الدياغرام + دياغرام تفاعلي بالأمبير ملون، مربوط مع الجدول في الاتجاهين */
   sheet.appendChild(el('h4','fb-diag-h','Fuse Box Diagram'));
@@ -19710,8 +19734,9 @@ function renderFuseModel(st){
   var items=bx.rows.map(function(r){
    var desc=r[1]||'',sep=!r[0]||!desc.trim();
    var parsed=sep?null:fuseParse(desc);
-   return{no:r[0],desc:desc,sep:sep,
-    info:sep?null:fuseInfo(r[0],parsed.amps==='—'?'':parsed.amps,parsed.fn,null)};});
+   var no=(platKey==='evo')?String(r[0]||'').replace(/^S[CB](\d+)$/,'F$1'):r[0];
+   return{no:no,raw:r[0],desc:desc,sep:sep,
+    info:sep?null:fuseInfo(no,parsed.amps==='—'?'':parsed.amps,parsed.fn,null)};});
   var gridItems=items.filter(function(it){return !it.sep;});
   if(gridItems.length){
    var made=fuseMakeGrid(gridItems);sheet.appendChild(made.diag);
@@ -19737,7 +19762,7 @@ function renderFuseModel(st){
     tr.appendChild(fn);
     if(it.slot)fuseLink(it.slot,tr,it);
    }
-   tr.dataset.search=(it.no+' '+(it.info?it.info.label:'')+' '+it.desc+' '+fuseExplain(it.desc)).toLowerCase();
+   tr.dataset.search=(it.no+' '+it.raw+' '+(it.info?it.info.label:'')+' '+it.desc+' '+fuseExplain(it.desc)).toLowerCase();
    tbody.appendChild(tr);allRows.push(tr);sheetRows.push(tr);});
   table.appendChild(tbody);sheet.appendChild(table);
   if(platKey==='mqb'&&bi===1&&pack.loc[2])
